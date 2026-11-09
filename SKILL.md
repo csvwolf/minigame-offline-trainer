@@ -1,6 +1,6 @@
 ---
 name: minigame-offline-trainer
-description: 对平台小游戏进行客户端逆向研究：采集代码与资源、识别引擎、还原启动和平台依赖、分析 JS/WASM/IL2CPP 与存档，判断并实现个人学习用的离线运行及本地修改器。用于小游戏提取、离线化、广告依赖分析和修改入口定位。
+description: 对平台小游戏进行客户端逆向研究：采集代码与资源、识别引擎、还原启动和平台依赖、分析 JS/WASM/IL2CPP 与存档，判断并实现个人学习用的离线运行及本地修改器。也用于已适配小游戏的 Web 兼容修复，例如 iOS 游戏静音和后台音乐混播。
 ---
 
 # 小游戏客户端逆向与离线化
@@ -58,6 +58,11 @@ description: 对平台小游戏进行客户端逆向研究：采集代码与资�
 先验证未加修改器的离线基线，再逐项加入修改。保留同输入下可比较的原版、离线基线、修改版，区分原游戏问题、适配问题与 hook 问题。构建产物应能说明原始版本、补丁版本和资源完整性。
 
 验收覆盖原按钮到入库、保存和重启，以及领奖、换回合、退出战斗、返回地图与滚动后的状态。隐藏界面上的方法调用和数据断言可用于定位，不能代替实际入口与可见效果验收；截图前确认目标页、选中标签和资源加载完成。
+
+### iOS Web 游戏静音与后台音乐
+
+- **后台混播。** 在游戏首次播放或激活音频会话之前，在 Web 启动层检测 Audio Session API。支持时，可使用 `if (navigator.audioSession) navigator.audioSession.type = 'transient';` 让 Safari 将游戏声音与其他 App 的音频混播。[W3C Audio Session 类型](https://www.w3.org/TR/audio-session/#audio-session-types)
+- **游戏静音。** 追踪音乐和音效实际使用的音频通道，分别处理。对 `HTMLAudioElement`，游戏音量归零时设置对应元素的 `muted`，恢复非零时解除因零音量产生的静音，并保留独立静音条件。宿主兼容层按实例保存游戏设置的逻辑音量，供原游戏读回。走 Web Audio 时，使用实际音频图中对应通道的增益控制。游戏内音量只作用于游戏音源。[Apple iOS 媒体音量说明](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/Using_HTML5_Audio_Video/Device-SpecificConsiderations/Device-SpecificConsiderations.html)
 
 ## 6. 修改器、作者声明与归档
 
