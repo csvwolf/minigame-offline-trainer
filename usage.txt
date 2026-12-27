@@ -1,23 +1,24 @@
-C 像素街机版网页课件
+我是如何使用 AI 研究小游戏的？两个 Skill 搞定工作流
+敖天羽 · 去广告 Channel
 
-打开“网页课件-C像素街机版.html”即可使用，推荐 Google Chrome。所有字体、样式、脚本和讲稿均在文件内，不依赖 CDN 或其他文件。
+视频 https://www.bilibili.com/video/BV1Hh2EzoEDR/
+课件 https://csvwolf.github.io/minigame-offline-trainer/
+提示词 https://csvwolf.github.io/minigame-offline-trainer/prompts.txt
+逐页讲稿 https://csvwolf.github.io/minigame-offline-trainer/narration.md
+纯口播稿 https://csvwolf.github.io/minigame-offline-trainer/narration.txt
 
-方向键 / 空格 / PageUp / PageDown：翻页
-Home / End：首页 / 末页
-G：打开目录，点击目标页跳转
-F：全屏，也可以点击全屏按钮
-P：独立提词窗口，与课件双向同步翻页
-H：录制模式，隐藏控制栏并关闭背景动画，稳定采集画面
-E：开启文字编辑，Esc 结束编辑；编辑时暂停翻页快捷键
-Ctrl+S / Command+S：编辑模式中导出修改后的 HTML
+打开 index.html 可离线放映。视频和仓库链接需要联网。
+桌面端用方向键翻页，手机左右滑动。手机竖屏可在画面下方阅读讲解。
+按 M 打开目录，T 查看本页讲解和视频跳转链接，F 切换全屏。
+按 R 重播动画，Enter 直接显示完整画面，Home 和 End 跳至首页和末页。
+点击「提示词」查看全部 12 个示例，点击示例页的复制按钮可复制正文。
+桌面端用「编辑」修改示例后可导出个人副本，独立的 prompts.txt 不会自动修改。
 
-建议先打开提词窗口，再全屏课件并开启录制模式。串流时只选择课件 Chrome 窗口，不要选择提词窗口。建议 1920×1080 采集，不同屏幕保持 16:9 留黑边。
+第 1–4 页　介绍与准备
+第 5–19 页　安装与使用
+第 20–26 页　使用答疑
+第 27–34 页　原理动画
+第 35 页　项目仓库
 
-文字编辑会尽量在当前浏览器中暂存。需要分享修改后的版本时，请点击“导出 HTML”，或在编辑模式使用保存快捷键。浏览器临时存储不是文件备份。
-
-共 18 页，口播计划约 15 分 0 秒。逐页稿包含录制提示和视频简介草稿。课件以方法和调用示例为主，不包含游戏实机演示素材。
-
-设计使用 Frontend Slides 的 8-Bit Orbit 风格，并按其中文排版建议适配。技能来源 https://github.com/zarazhangrui/frontend-slides ，版本 9906a34。字体包含 Noto Sans SC、Tektur、Chakra Petch、Space Mono。
-
-内容结构：第 1–9 页为新手安装与使用，第 10 页起为原理。修改器功能如何识别集中在第 14、15 页。
-
+示例 03　没有游戏文件时 https://csvwolf.github.io/minigame-offline-trainer/#9
+示例 04　评估完整离线的可行性 https://csvwolf.github.io/minigame-offline-trainer/#12
